@@ -27,8 +27,8 @@ export class DashboardController {
     }
 
     @Get('topic-tests/:topicId')
-    async getTopicTests(@Param('topicId') topicId: string) {
-        return await this.dashboardService.getTopicTests(topicId);
+    async getTopicTests(@Param('examId') examId: string, @Param('topicId') topicId: string) {
+        return await this.dashboardService.getTopicTests(examId, topicId);
     }
 
     @Get('tests/:testId')

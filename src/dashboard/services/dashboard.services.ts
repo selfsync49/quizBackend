@@ -167,7 +167,7 @@ export class DashboardService {
         }
     }
 
-    async getTopicTests(topicId: string) {
+    async getTopicTests(examId: string, topicId: string) {
         try {
             const cachedTopicTests = await this.redisService.get(`topic-tests-${topicId}`);
             if (cachedTopicTests) {
@@ -176,7 +176,7 @@ export class DashboardService {
                     data: JSON.parse(cachedTopicTests)
                 }
             }
-            const topicTests = await this.dashboardRepository.getTopicTests(topicId);
+            const topicTests = await this.dashboardRepository.getTopicTests(examId, topicId);
             if (!topicTests) throw 'No tests found for this topic';
             await this.redisService.set(`topic-tests-${topicId}`, JSON.stringify(topicTests), 3600);
             return {

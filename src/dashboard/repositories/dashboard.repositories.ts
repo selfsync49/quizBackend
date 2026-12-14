@@ -93,10 +93,10 @@ export class DashboardRepository {
         }
     }
 
-    async getTopicTests(topicId: string) {
+    async getTopicTests(examId: string, topicId: string) {
         try {
             const topicTests = await this.testRepo.find({
-                where: { topic_id: topicId, scope: TestScope.TOPIC }
+                where: { exam_id: examId, topic_id: topicId, scope: TestScope.TOPIC }
             });
             return topicTests;
         } catch (error) {
